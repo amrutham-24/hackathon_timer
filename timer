@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Vegathon 2026</title>
+
+<style>
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+background:linear-gradient(135deg,#0B6B3A,#1FA15A,#6CC04A);
+color:white;
+font-family:Arial;
+flex-direction:column;
+}
+
+h1{
+font-size:50px;
+margin-bottom:20px;
+}
+
+#timer{
+font-size:140px;
+font-weight:bold;
+margin-bottom:30px;
+}
+
+button{
+font-size:20px;
+padding:10px 25px;
+background:white;
+color:#0B6B3A;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>VEGATHON</h1>
+<div id="timer">06:00:00</div>
+<button onclick="togglePause()" id="pauseBtn">Pause</button>
+
+<script>
+
+// AUTO FULLSCREEN ON LOAD
+window.onload = function() {
+document.documentElement.requestFullscreen().catch(()=>{});
+};
+
+// TIMER LOGIC
+let totalSeconds = 6 * 60 * 60;
+let isPaused = false;
+
+let timer = setInterval(function(){
+
+if(isPaused) return;
+
+if(totalSeconds <= 0){
+document.getElementById("timer").innerHTML = "TIME UP!";
+clearInterval(timer);
+return;
+}
+
+totalSeconds--;
+updateDisplay();
+
+}, 1000);
+
+function updateDisplay(){
+
+let hours = Math.floor(totalSeconds / 3600);
+let minutes = Math.floor((totalSeconds % 3600) / 60);
+let seconds = totalSeconds % 60;
+
+document.getElementById("timer").innerHTML =
+String(hours).padStart(2,'0') + ":" +
+String(minutes).padStart(2,'0') + ":" +
+String(seconds).padStart(2,'0');
+
+}
+
+function togglePause(){
+
+isPaused = !isPaused;
+
+document.getElementById("pauseBtn").innerHTML =
+isPaused ? "Resume" : "Pause";
+
+}
+
+</script>
+
+</body>
+</html>
